@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Smily ❤️ — A Gift from Himami</title>
+    <meta name="description" content="A magical digital scrapbook birthday gift for Smily, handcrafted with love by her sister Himami.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Background Hearts -->
+    <div class="background-decorations" id="bg-decorations"></div>
+
+    <!-- Sparkle Click Canvas -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Music Player Controller -->
+    <div class="music-controller" id="music-controller">
+        <button id="music-toggle-btn" class="music-btn" title="Toggle Music">
+            <i class="fas fa-music"></i>
+        </button>
+        <span class="music-tooltip">Click for Music 🎵</span>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- ============================================ -->
+    <!-- STEP 1: PASSWORD LOCK SCREEN                 -->
+    <!-- ============================================ -->
+    <div class="lock-screen" id="lock-screen">
+        <div class="lock-particles" id="lock-particles"></div>
+        <div class="lock-content">
+            <div class="lock-glow-ring"></div>
+            <h1 class="lock-title">Happy Birthday Smily ❤️</h1>
+            <p class="lock-subtitle">A special gift from your sister <span>Himami</span></p>
+
+            <div class="lock-box" id="lock-box">
+                <div class="lock-icon-wrapper">
+                    <i class="fas fa-gift"></i>
+                    <div class="lock-icon-ring"></div>
+                </div>
+                <p class="lock-instruction">Type the secret word to unlock your gift 🔐</p>
+                <div class="password-input-wrapper">
+                    <input type="text" id="password-input" class="password-input" placeholder="Enter the magic word..." autocomplete="off" spellcheck="false">
+                    <button id="unlock-btn" class="unlock-btn">
+                        <i class="fas fa-lock-open"></i>
+                        <span>Unlock</span>
+                    </button>
+                </div>
+                <p class="password-hint" id="password-hint"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- STEP 2: MAGICAL REVEAL TRANSITION            -->
+    <!-- ============================================ -->
+    <div class="reveal-overlay" id="reveal-overlay">
+        <div class="reveal-content">
+            <div class="reveal-hearts" id="reveal-hearts"></div>
+            <div class="reveal-photo-container" id="reveal-photo">
+                <div class="photo-frame-glow"></div>
+                <div class="photo-frame">
+                    <img src="WhatsApp Image 2026-06-15 at 16.34.14.jpeg" alt="Our First Picture Together">
+                </div>
+                <p class="reveal-caption" id="reveal-caption"></p>
+            </div>
+            <div class="reveal-hidden-message" id="reveal-hidden-message">
+                <p>"Smily, no matter how much we grow, you will always be the little one I want to protect. Thank you for filling my life with happiness. ❤️ — Himami"</p>
+            </div>
+            <button class="explore-btn" id="explore-btn">
+                <span>Explore Your Gift</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN APP CONTENT                              -->
+    <!-- ============================================ -->
+    <main class="main-content" id="main-content">
+
+        <!-- Hero Header -->
+        <header class="hero-section" id="hero-section">
+            <!-- Hero Photo of Smily -->
+            <div class="hero-photo-wrapper">
+                <div class="hero-photo-glow"></div>
+                <div class="hero-photo-ring"></div>
+                <div class="hero-photo-frame">
+                    <img src="smily-hero.jpeg" alt="Beautiful Smily 💖">
+                </div>
+                <div class="hero-photo-sparkles">
+                    <span>✨</span><span>💖</span><span>⭐</span><span>🌸</span><span>✨</span><span>💕</span>
+                </div>
+            </div>
+
+            <div class="badge">Happiest Birthday! ✨</div>
+            <h1 class="sparkle-text">Happy Birthday, Smily! 🎂</h1>
+            <p class="subtitle-hero">To the world's most wonderful sister, best friend, and absolute blessing. ❤️</p>
+
+            <!-- Birthday Counter -->
+            <div class="birthday-counter" id="birthday-counter">
+                <div class="counter-title" id="counter-title">Counting every second of your special day! 🌟</div>
+                <div class="timer-display">
+                    <div class="timer-segment">
+                        <span id="days">00</span>
+                        <label>Days</label>
+                    </div>
+                    <div class="timer-segment">
+                        <span id="hours">00</span>
+                        <label>Hours</label>
+                    </div>
+                    <div class="timer-segment">
+                        <span id="minutes">00</span>
+                        <label>Minutes</label>
+                    </div>
+                    <div class="timer-segment">
+                        <span id="seconds">00</span>
+                        <label>Seconds</label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- SECTION 1: Our Beautiful Journey — Timeline  -->
+        <!-- ============================================ -->
+        <section class="section timeline-section" id="timeline-section">
+            <div class="section-header">
+                <h2>Our Beautiful Journey 💫</h2>
+                <p>A timeline of our most precious memories together.</p>
+            </div>
+            <div class="timeline" id="timeline">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 2: Reasons You Are Special           -->
+        <!-- ============================================ -->
+        <section class="section reasons-section" id="reasons-section">
+            <div class="section-header">
+                <h2>Reasons You Are Special 💖</h2>
+                <p>Just a few of the million reasons why you make this world a better place.</p>
+            </div>
+            <div class="reasons-grid" id="reasons-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 3: A Letter For Smily                -->
+        <!-- ============================================ -->
+        <section class="section letter-section" id="letter-section">
+            <div class="section-header">
+                <h2>A Letter For Smily 💌</h2>
+                <p>Tap the envelope below to read a letter from my heart.</p>
+            </div>
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="letter-scroll" id="letter-scroll">
+                        <div class="letter-content">
+                            <h3>My Dearest Sister Smily, 🌸</h3>
+                            <p>Happy Birthday to the most amazing sister in the entire world! Today is all about celebrating the wonderful, kind, and beautiful person you are.</p>
+                            <p>Growing up with you has been the greatest adventure of my life. You are the one who knows all my secrets, shares my loudest laughs, and supports me through every storm. You are not just my sister, you are my ultimate best friend and my biggest source of happiness.</p>
+                            <p>I wish you a year ahead filled with endless laughter, towering success, good health, and all the love your heart can hold. May all your dreams, no matter how big or small, come true!</p>
+                            <p>Remember that no matter where life takes us, I will always be right here, cheering for you, loving you, and being your biggest fan.</p>
+                            <p class="signature">With all my love forever,<br><span>Himami ❤️</span></p>
+                        </div>
+                    </div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-top" id="envelope-top"></div>
+                    <div class="envelope-seal" id="envelope-seal">💖</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 4: Birthday Wishes                   -->
+        <!-- ============================================ -->
+        <section class="section wishes-section" id="wishes-section">
+            <div class="section-header">
+                <h2>Birthday Wishes For You 🎂</h2>
+                <p>Each wish is sent with all the love in my heart.</p>
+            </div>
+            <div class="wishes-container" id="wishes-container">
+                <!-- Populated by JS with animated entries -->
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 5: Memory Gallery                    -->
+        <!-- ============================================ -->
+        <section class="section gallery-section" id="gallery-section">
+            <div class="section-header">
+                <h2>Our Memory Gallery 📸</h2>
+                <p>Click on any photo to look closer and relive the memory.</p>
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">All Memories</button>
+                    <button class="filter-btn" data-filter="sweet">Sweet Moments</button>
+                    <button class="filter-btn" data-filter="silly">Silly & Fun</button>
+                    <button class="filter-btn" data-filter="sisters">Sisters Bond</button>
+                </div>
+            </div>
+            <div class="polaroid-grid" id="polaroid-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Interactive Cake Section                     -->
+        <!-- ============================================ -->
+        <section class="section interactive-cake-section" id="cake-section">
+            <div class="section-header">
+                <h2>Make a Wish! 🕯️✨</h2>
+                <p>Close your eyes, make a wish, and click/tap the candles to blow them out!</p>
+            </div>
+            <div class="cake-container">
+                <div class="cake-wrapper">
+                    <div class="cake">
+                        <div class="cake-layer layer-bottom"></div>
+                        <div class="cake-layer layer-middle"></div>
+                        <div class="cake-layer layer-top"></div>
+                        <div class="icing"></div>
+                        <div class="drips">
+                            <div class="drip"></div>
+                            <div class="drip"></div>
+                            <div class="drip"></div>
+                            <div class="drip"></div>
+                            <div class="drip"></div>
+                        </div>
+                        <div class="candles-container" id="candles-container">
+                            <div class="candle active" data-id="1"><div class="flame"></div><div class="wax-stick"></div></div>
+                            <div class="candle active" data-id="2"><div class="flame"></div><div class="wax-stick"></div></div>
+                            <div class="candle active" data-id="3"><div class="flame"></div><div class="wax-stick"></div></div>
+                            <div class="candle active" data-id="4"><div class="flame"></div><div class="wax-stick"></div></div>
+                            <div class="candle active" data-id="5"><div class="flame"></div><div class="wax-stick"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="wish-status" id="wish-status">Blow out all 5 candles! 🕯️</div>
+                <button class="relight-btn" id="relight-btn">Light Them Again! 🔄</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="birthday-footer">
+            <p class="footer-heart">💖</p>
+            <p>Made with love & magic by your sister <span style="font-family: 'Pacifico', cursive; color: var(--primary);">Himami</span> ✨</p>
+            <p class="copyright">&copy; 2026. All rights reserved. For my sweet sister Smily.</p>
+        </footer>
+
+    </main>
+
+    <!-- Polaroid Lightbox Overlay -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <img class="lightbox-img" id="lightbox-img" src="" alt="Enlarged Memory">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
